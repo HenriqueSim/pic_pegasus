@@ -18,6 +18,40 @@ This work is part of the **Pegasus Project**, a semi-personal side project start
 This project is provided as is, with no warranty or support. It is intended to be used as a reference for other researchers and developers in the field of control and robotics. It may **NOT**
 be used for commercial purposes or military applications without the explicit consent from the project founder.
 
+## Through-Window Mode
+
+This fork adds a **`ThroughWindowMode`** to the autopilot: an aggressive manoeuvre in which the drone flies through a narrow, **tilted** window. Getting through means flying a trajectory that brings the vehicle to the window plane with its attitude matched to the window's tilt.
+
+Main components:
+
+- **Polynomial trajectory**: an order-11 polynomial per axis built from position, velocity and acceleration constraints at the start, the window crossing and the end of the manoeuvre (see `pegasus/config/polynomial_trajectory.yaml`).
+- **Yaw-less controller**: a geometric position/attitude controller that tracks the trajectory's flat outputs (acceleration and jerk feed-forward) without tracking a yaw reference (`autopilot_controllers/yawless_controller`).
+- **Delay compensation (optional)**: a predictive layer that keeps the last control actions in a queue and integrates the rigid-body dynamics forward (RK4) to make up for actuation delay (`autopilot.predictive_control.*` parameters).
+- **ROS 2 service** `autopilot/set_window` (`pegasus_msgs/srv/ThroughWindow`) to set the window position `[x, y, z]` (m) and the window normal angle (deg).
+
+The mode can be entered from `WaypointMode` and returns to `HoldMode` when the manoeuvre ends. The source is in `pegasus_autopilot/autopilot_modes/src/mode_through_window.cpp`.
+
+### Simulation
+
+<p align="center">
+  <img src="docs/_static/through_window/simulation_window.png" alt="Simulated arena with tilted windows" width="700"/>
+</p>
+
+### Real flight
+
+The drone (green circle) approaches, flies through the tilted window and recovers on the other side:
+
+<p align="center">
+  <img src="docs/_static/through_window/real_flight_sequence.webp" alt="Real flight through a tilted window, frame sequence" width="100%"/>
+</p>
+
+### Video
+
+<!-- Replace VIDEO_LINK below with the YouTube link, or paste a GitHub user-attachments video URL on its own line. -->
+<p align="center">
+  <a href="VIDEO_LINK" target="_blank"><img src="docs/_static/through_window/real_flight_sequence.webp" alt="Watch the through-window flight video" width="100%"/></a>
+</p>
+
 ## Documentation
 
 The documentation for this project is available at [https://pegasusresearch.github.io/pegasus/](https://pegasusresearch.github.io/pegasus/).
