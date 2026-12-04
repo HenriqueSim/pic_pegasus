@@ -84,7 +84,7 @@ The following figures show the Gazebo obstacle environment and the simulated mul
 
 ### Multi-obstacle trajectory
 
-![Multi-obstacle trajectory: reference (blue) and simulated path (orange)](docs/docs/circular_flight_3d.png)
+![Multi-obstacle trajectory: reference (blue) and simulated path (orange)](docs/circular_flight_3d.png)
 
 *Image file: `docs/multi_obstacle_trajectory.png`*
 
