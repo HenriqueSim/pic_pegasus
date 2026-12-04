@@ -1,6 +1,6 @@
 # Quadrotor Trajectory Tracking and Geometric Control
 
-This repository contains the aerial-vehicle work developed as part of the 2nd Cycle Integrated Project **"Cooperative Motion Control of Aerial and Marine Vehicles for Environmental Applications"** at Instituto Superior Técnico.
+This repository contains the aerial-vehicle work developed as part of the 2nd Cycle Integrated Project **“Cooperative Motion Control of Aerial and Marine Vehicles for Environmental Applications”** at Instituto Superior Técnico.
 
 The long-term project targets cooperative operation between an unmanned aerial vehicle (UAV) and an unmanned surface vehicle (USV). The work documented here focuses on the **aerial subsystem**: modelling a quadrotor, generating dynamically feasible trajectories with prescribed attitude constraints, implementing a geometric tracking controller in the Pegasus ROS 2 autopilot pipeline, and validating the framework in simulation and laboratory flight.
 
@@ -8,9 +8,9 @@ The long-term project targets cooperative operation between an unmanned aerial v
 
 ## Project visualization
 
-Click the preview below to watch a short visualization of the project:
+[![Project visualization](https://img.youtube.com/vi/yUykcMcVMg4/hqdefault.jpg)](https://youtube.com/shorts/yUykcMcVMg4)
 
-
+[Watch the project visualization on YouTube](https://youtube.com/shorts/yUykcMcVMg4)
 
 ## Main contributions
 
@@ -32,7 +32,7 @@ A cascaded controller was implemented on the quadrotor configuration space, comb
 - A **reduced-attitude (yaw-free) geometric inner loop** that aligns the vehicle's thrust axis with the desired direction while leaving yaw unconstrained.
 - Jerk-based feedforward to track changes in the desired thrust direction during fast manoeuvres.
 
-The controller sends thrust and body-rate references to the autopilot's high-rate inner-loop controller. The design is intended to prioritise the attitude component that directly determines translational acceleration and clearance through narrow openings.
+The controller sends thrust and body-rate references to the autopilot's high-rate inner-loop controller. The design prioritises the attitude component that directly determines translational acceleration and clearance through narrow openings.
 
 ### 3. Flatness-based trajectory optimisation
 
@@ -59,24 +59,34 @@ Foxglove Studio was used to monitor the reference path, vehicle state, attitude,
 
 ## Software and experimental setup
 
-| Component                        | Tool / platform                       |
-| -------------------------------- | ------------------------------------- |
-| Autopilot framework              | Pegasus (ROS 2)                       |
-| Flight stack                     | PX4                                   |
-| Simulation                       | Gazebo software-in-the-loop (SITL)    |
-| Physical platform                | Holybro Kopis CineWhoop, 3-inch class |
-| Offline trajectory optimisation  | Python, CasADi, IPOPT                 |
-| Identification and data analysis | ROS 2 bags and MATLAB                 |
-| Monitoring and visualisation     | Foxglove Studio                       |
-| Laboratory state reference       | Motion-capture (MoCap) system         |
+| Component | Tool / platform |
+| --- | --- |
+| Autopilot framework | Pegasus (ROS 2) |
+| Flight stack | PX4 |
+| Simulation | Gazebo software-in-the-loop (SITL) |
+| Physical platform | Holybro Kopis CineWhoop, 3-inch class |
+| Offline trajectory optimisation | Python, CasADi, IPOPT |
+| Identification and data analysis | ROS 2 bags and MATLAB |
+| Monitoring and visualisation | Foxglove Studio |
+| Laboratory state reference | Motion-capture (MoCap) system |
 
 The offline optimiser and online flight mode are separated by a YAML trajectory file. This keeps trajectory design independent of the real-time control implementation and allows the same flight mode to execute both single-gap and multi-segment trajectories.
 
 ## Simulation visualisations
 
-The report includes a Gazebo scene containing the obstacle course and a 3D view of the multi-obstacle trajectory. Add your own exported screenshots below.
+The following figures show the Gazebo obstacle environment and the simulated multi-obstacle trajectory. Upload your screenshots to the repository using the exact paths shown below; GitHub will render them automatically once the files are present.
 
-\<!-- TODO: Upload the two images to the repository's docs/ folder using these exact filenames, then remove this HTML comment wrapper to display them in the README.  ![Gazebo environment with vertical and forward-inclined gap obstacles]\(docs/gazebo_environment.png)  ![Multi-obstacle trajectory: reference (blue) and simulated path (orange)]\(docs/multi_obstacle_trajectory.png) -->
+### Gazebo environment
+
+![Gazebo environment with vertical and forward-inclined gap obstacles](docs/gazebo_environment.png)
+
+*Image file: `docs/gazebo_environment.png`*
+
+### Multi-obstacle trajectory
+
+![Multi-obstacle trajectory: reference (blue) and simulated path (orange)](docs/multi_obstacle_trajectory.png)
+
+*Image file: `docs/multi_obstacle_trajectory.png`*
 
 ## Results
 
@@ -84,11 +94,11 @@ The report includes a Gazebo scene containing the obstacle course and a 3D view 
 
 The controllers were evaluated on the same gap-passage reference. The errors below are measured at the obstacle passage instant.
 
-| Controller                                           | Position error | Thrust-direction attitude error |
-| ---------------------------------------------------- | -------------: | ------------------------------: |
-| PID with feedforward                                 |         0.20 m |                          13.30° |
-| Geometric controller (yaw fixed)                     |         0.06 m |                           3.49° |
-| **Reduced-attitude geometric controller (yaw-free)** |     **0.05 m** |                       **2.04°** |
+| Controller | Position error | Thrust-direction attitude error |
+| --- | ---: | ---: |
+| PID with feedforward | 0.20 m | 13.30° |
+| Geometric controller (yaw fixed) | 0.06 m | 3.49° |
+| **Reduced-attitude geometric controller (yaw-free)** | **0.05 m** | **2.04°** |
 
 The reduced-attitude formulation achieved the lowest attitude error at the crossing by leaving yaw unconstrained and dedicating the rotational control effort to aligning the thrust axis.
 
